@@ -65,16 +65,13 @@ Each mod is a `.json` file in the `mods` folder, holding the address of each pat
 
 ## Official mods
 
-The project comes with **4 official mods**, made for the Steam version of the game (builds CL 583774 and CL 583916):
+The project comes with **3 official mods**, made for the Steam version of the game (build CL 593174, from the November 2026 update):
 
 | Mod | What it does |
 |---|---|
-| Keyboard + Controller local co-op | The keyboard stops sharing Player 1 with the first controller and can join as another player |
+| Keyboard + Controller | The keyboard stops sharing Player 1 with the first controller and becomes a player of its own, on the first player without a controller. Works for local co-op and for hosting through Steam Remote Play Together |
 | Cutscenes without black bars | Removes the side and top bars in cutscenes; the bottom strip only shows while a subtitle is on screen |
 | Ultrawide without black bars | On screens wider than 16:9, the 3D scene fills the whole width without stretching the picture |
-| Keyboard + Controller for Remote Play Together | For hosting local co-op through Steam Remote Play Together: controllers are read through XInput, which sees the guests' controllers, and the keyboard is its own player, separate from the controllers |
-
-The two keyboard mods are alternatives: ticking one unticks the other. The Remote Play one was made for build CL 583916.
 
 ## How to add/create mods
 
@@ -99,9 +96,9 @@ A mod is a `.json` file in this format:
   "name": { "en": "Ultrawide without black bars", "pt": "Ultrawide sem barras pretas" },
   "description": { "en": "...", "pt": "..." },
   "version": "1.0",
-  "gameBuild": "CL 583774",
+  "gameBuild": "CL 593174",
   "patches": [
-    { "rva": "0x244984", "note": "what this spot does", "original": "8bf8", "patched": "33ff" }
+    { "rva": "0x248BB4", "note": "what this spot does", "original": "8bf8", "patched": "33ff" }
   ]
 }
 ```
@@ -166,7 +163,6 @@ Shk2Modman/
 ├── mods/                  # One .json file per official mod
 │   ├── cutscene-sem-barras.json
 │   ├── teclado-controle.json
-│   ├── teclado-controles-remote-play.json
 │   └── ultrawide.json
 ├── src/
 │   ├── Program.cs         # Entry point

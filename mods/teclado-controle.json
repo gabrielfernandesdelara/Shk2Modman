@@ -1,39 +1,33 @@
 {
   "id": "keyboard-controller",
   "name": {
-    "en": "Keyboard + Controller local co-op",
-    "pt": "Teclado + Controle no co-op local"
+    "en": "Keyboard + Controller",
+    "pt": "Teclado + Controle"
   },
   "description": {
-    "en": "The game merges the keyboard/mouse and the first controller into the same input device, so both always control Player 1.\nThis mod gives the keyboard its own device: with one controller connected, the controller is Player 1 and the keyboard can join as Player 2.\n\nWith a controller connected, keyboard and mouse no longer control Player 1.",
-    "pt": "O jogo junta o teclado/mouse e o primeiro controle no mesmo dispositivo, então os dois sempre controlam o Jogador 1.\nEste mod dá ao teclado um dispositivo próprio: com um controle conectado, o controle é o Jogador 1 e o teclado pode entrar como Jogador 2.\n\nCom um controle conectado, teclado e mouse não controlam mais o Jogador 1."
+    "en": "The game merges the keyboard/mouse and the first controller into Player 1, so both always control the same player.\nThis mod makes the keyboard a player of its own: it takes the first player without a controller. With no controller, the keyboard is Player 1; with one controller, the controller is Player 1 and the keyboard is Player 2, and so on. With four controllers there is no room left for the keyboard.\n\nWorks for local co-op and for hosting through Steam Remote Play Together (since the November 2026 update the game reads every controller through XInput, guests included).\n\nIf a controller connects in the slot the keyboard is using, the keyboard moves to the next free player.",
+    "pt": "O jogo junta o teclado/mouse e o primeiro controle no Jogador 1, então os dois sempre controlam o mesmo jogador.\nEste mod faz do teclado um jogador próprio: ele fica com o primeiro jogador sem controle. Sem controle, o teclado é o Jogador 1; com um controle, o controle é o Jogador 1 e o teclado é o Jogador 2, e assim por diante. Com quatro controles não sobra vaga para o teclado.\n\nServe para o co-op local e para hospedar pelo Steam Remote Play Together (desde a atualização de novembro de 2026 o jogo lê todos os controles pelo XInput, inclusive os dos convidados).\n\nSe um controle se conectar na vaga que o teclado está usando, o teclado passa para o próximo jogador livre."
   },
-  "version": "1.0",
-  "gameBuild": "CL 583774 / CL 583916",
+  "version": "2.0",
+  "gameBuild": "CL 593174",
   "patches": [
     {
-      "rva": "0x2FB282",
-      "note": "AllocateDevices: the keyboard takes the first slot without a gamepad",
-      "original": "85ff75428b43f083f8ff741783f8037712ffc74881c3080100004883c618e92bffffff896bf0c643110140386b107516c6431001ffc74881c3080100004883c618e908ffffffffc74881c3080100004883c61883ff040f8cf2feffff",
-      "patched": "ffc74881c3080100004883c61883ff040f8c38ffffff4881eb2004000033c0837bf0ff74104881c308010000ffc083f8047ceceb278943f0c643110140386b10751ac6431001eb149090909090909090909090909090909090909090"
+      "rva": "0x2FE4C4",
+      "note": "AllocateDevices: remember the object and start the pass with no keyboard slot",
+      "original": "0f1f40000f1f840000000000",
+      "patched": "48898c2458010000c64115ff"
     },
     {
-      "rva": "0x2FB868",
-      "note": "ProcessAllAllocatedDevices: a slot without a gamepad goes to keyboard handling",
-      "original": "7408",
-      "patched": "7411"
+      "rva": "0x2FE562",
+      "note": "AllocateDevices: the keyboard takes the first slot without a controller",
+      "original": "85ff757aff1534fa140084c07430488d0d399b2e00ff1513fa1400483930741e488d0d279b2e00ff1501fa1400488b08488b01ff902801000083f801744033c066897424380f57c048894424300f1183e80000008974243cffc70f10442430c643f8018973fc0f1183f800000066c70301014881c310010000e9f0feffff",
+      "patched": "488b8c2458010000807915ff7570ff152afa140084c07430488d0d2f9b2e00ff1509fa1400483930741e488d0d1d9b2e00ff15f7f91400488b08488b01ff902801000083f8017436488b8c2458010000408879150f57c00f1183e80000000f1183f8000000c643f801897bfc66c7030101e915010000cccccccccccccccc"
     },
     {
-      "rva": "0x2FB872",
-      "note": "ProcessAllAllocatedDevices: a slot with a gamepad no longer reads the keyboard",
-      "original": "4885f60f85ac010000",
-      "patched": "e9b001000090909090"
-    },
-    {
-      "rva": "0x2FBA22",
-      "note": "ProcessAllAllocatedDevices: keyboard block respects the slot limit",
-      "original": "e969fdffff",
-      "patched": "e903000000"
+      "rva": "0x2FE426",
+      "note": "PollDevices: keyboard and mouse go to the keyboard slot instead of Player 1",
+      "original": "ff1574fb140084c07430488d0d799c2e00ff1553fb1400483928741e488d0d679c2e00ff1541fb1400488b08488b01ff902801000083f801741c488d8e58040000c6461d01488d561ce85c32020084c07404c6461c01",
+      "patched": "0fb6461583f803774d69c010010000488d7c061cc6470101488d8e580400004889fae88332020084c0742bc60701eb26cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
     }
   ]
 }

@@ -29,13 +29,8 @@ static class EngineTests
         List<string> errors = new List<string>();
         List<ModDef> mods = ModLoader.LoadFolder(modsFolder, errors);
         Check(errors.Count == 0, "todos os .json carregam (" + string.Join("; ", errors.ToArray()) + ")");
-        Check(mods.Count == 4, "4 mods carregados (" + mods.Count + ")");
-        // o mod do Remote Play e uma alternativa ao do teclado: e testado separado, no fim
-        ModDef remote = mods.Find(delegate(ModDef m) { return m.Id == "keyboard-controller-remote-play"; });
-        ModDef keyboard = mods.Find(delegate(ModDef m) { return m.Id == "keyboard-controller"; });
-        Check(remote != null && keyboard != null && PatchEngine.Overlaps(remote, keyboard), "mod do Remote Play conflita com o do teclado");
+        Check(mods.Count == 3, "3 mods carregados (" + mods.Count + ")");
         List<ModDef> all = mods;
-        mods = mods.FindAll(delegate(ModDef m) { return m != remote; });
         string original = Hash(exe);
 
         Dictionary<string, ModState> states = GameExe.ReadStates(exe, mods);
@@ -73,24 +68,6 @@ static class EngineTests
         GameExe.RestoreBackup(exe, mods);
         Check(Hash(exe) == original, "restaurar o backup devolve o exe original");
 
-        // mod do Remote Play: instala sozinho, recusa junto com o do teclado, e sai limpo
-        ApplyResult rp = GameExe.ApplySelection(exe, all, new List<string> { remote.Id, mods[0].Id });
-        Check(rp.Installed == 2, "instala o mod do Remote Play com outro mod");
-        Console.WriteLine("HASH remote-play " + Hash(exe));
-        bool clash2 = false;
-        try { GameExe.ApplySelection(exe, all, new List<string> { remote.Id, keyboard.Id }); }
-        catch (ModManagerException ex) { clash2 = ex.Key == "errConflict"; }
-        Check(clash2, "recusa Remote Play + teclado juntos");
-        GameExe.ApplySelection(exe, all, new List<string>());
-        Check(Hash(exe) == original, "remover o mod do Remote Play devolve o original");
-
-        // troca o mod do teclado local pelo de Remote Play em um unico Aplicar, e sai limpo
-        GameExe.ApplySelection(exe, all, new List<string> { keyboard.Id });
-        ApplyResult swap = GameExe.ApplySelection(exe, all, new List<string> { remote.Id });
-        Check(swap.Removed == 1 && swap.Installed == 1 && GameExe.ReadStates(exe, all)[remote.Id] == ModState.Installed, "troca um mod de teclado pelo outro em um Aplicar");
-        GameExe.ApplySelection(exe, all, new List<string>());
-        Check(Hash(exe) == original, "remover depois da troca devolve o original");
-
         // backup de outra versao do jogo: nao restaura, e e trocado na proxima instalacao
         byte[] stale = File.ReadAllBytes(exe + ".original");
         stale[stale.Length - 1] ^= 0xFF;
@@ -116,7 +93,7 @@ static class EngineTests
         Check(refused && Hash(exe) == before, "recusa mod incompativel sem gravar nada");
 
         // mod que mexe no mesmo trecho de outro: conflito
-        ModDef clash = ModLoader.Parse("{\"id\":\"clash\",\"patches\":[{\"rva\":\"0x244985\",\"original\":\"f8\",\"patched\":\"00\"}]}", "clash.json");
+        ModDef clash = ModLoader.Parse("{\"id\":\"clash\",\"patches\":[{\"rva\":\"0x248BB5\",\"original\":\"f8\",\"patched\":\"00\"}]}", "clash.json");
         ModDef ultrawide = mods.Find(delegate(ModDef m) { return m.Id == "ultrawide"; });
         Check(ultrawide != null && PatchEngine.Overlaps(clash, ultrawide), "detecta conflito entre mods");
 

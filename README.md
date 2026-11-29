@@ -65,16 +65,13 @@ Cada mod é um arquivo `.json` na pasta `mods`, contendo o endereço de cada tre
 
 ## Mods oficiais
 
-O projeto vem com **4 mods oficiais**, feitos para a versão Steam do jogo (builds CL 583774 e CL 583916):
+O projeto vem com **3 mods oficiais**, feitos para a versão Steam do jogo (build CL 593174, a da atualização de novembro de 2026):
 
 | Mod | O que faz |
 |---|---|
-| Teclado + Controle no co-op local | O teclado deixa de dividir o Jogador 1 com o primeiro controle e pode entrar como outro jogador |
+| Teclado + Controle | O teclado deixa de dividir o Jogador 1 com o primeiro controle e vira um jogador próprio, no primeiro jogador sem controle. Serve para o co-op local e para hospedar pelo Steam Remote Play Together |
 | Cutscenes sem barras pretas | Remove as barras laterais e a de cima nas cutscenes; a faixa de baixo só aparece quando há legenda |
 | Ultrawide sem barras pretas | Em telas mais largas que 16:9, a cena 3D ocupa a largura toda, sem esticar a imagem |
-| Teclado + Controle para Remote Play Together | Para hospedar o co-op local pelo Steam Remote Play Together: os controles são lidos pelo XInput, que enxerga os controles dos convidados, e o teclado é um jogador próprio, separado dos controles |
-
-Os dois mods de teclado são alternativas: marcar um desmarca o outro. O de Remote Play foi feito para a build CL 583916.
 
 ## Como adicionar/criar mods
 
@@ -99,9 +96,9 @@ Um mod é um arquivo `.json` neste formato:
   "name": { "en": "Ultrawide without black bars", "pt": "Ultrawide sem barras pretas" },
   "description": { "en": "...", "pt": "..." },
   "version": "1.0",
-  "gameBuild": "CL 583774",
+  "gameBuild": "CL 593174",
   "patches": [
-    { "rva": "0x244984", "note": "o que este trecho faz", "original": "8bf8", "patched": "33ff" }
+    { "rva": "0x248BB4", "note": "o que este trecho faz", "original": "8bf8", "patched": "33ff" }
   ]
 }
 ```
@@ -166,7 +163,6 @@ Shk2Modman/
 ├── mods/                  # Um arquivo .json por mod oficial
 │   ├── cutscene-sem-barras.json
 │   ├── teclado-controle.json
-│   ├── teclado-controles-remote-play.json
 │   └── ultrawide.json
 ├── src/
 │   ├── Program.cs         # Ponto de entrada
