@@ -65,17 +65,16 @@ Each mod is a `.json` file in the `mods` folder, holding the address of each pat
 
 ## Official mods
 
-The project comes with **5 official mods**, made for the Steam version of the game (builds CL 583774 and CL 583916):
+The project comes with **4 official mods**, made for the Steam version of the game (builds CL 583774 and CL 583916):
 
 | Mod | What it does |
 |---|---|
 | Keyboard + Controller local co-op | The keyboard stops sharing Player 1 with the first controller and can join as another player |
 | Cutscenes without black bars | Removes the side and top bars in cutscenes; the bottom strip only shows while a subtitle is on screen |
 | Ultrawide without black bars | On screens wider than 16:9, the 3D scene fills the whole width without stretching the picture |
-| Remote Play: keyboard or controller as Player 1 | For hosting local co-op through Steam Remote Play Together with a controller of your own: controllers are read through XInput, Player 1 takes the keyboard or your controller (the icons follow the last one used) and the other controllers join as Players 2 to 4 |
-| Remote Play: keyboard as Player 1 | For hosting through Remote Play while playing on the keyboard only: the keyboard is always Player 1 and the controllers, read through XInput, join as Players 2 to 4 |
+| Keyboard + Controller for Remote Play Together | For hosting local co-op through Steam Remote Play Together: controllers are read through XInput, which sees the guests' controllers, and the keyboard is its own player, separate from the controllers |
 
-The three keyboard mods are alternatives: ticking one unticks the others. The two Remote Play ones were made for build CL 583916.
+The two keyboard mods are alternatives: ticking one unticks the other. The Remote Play one was made for build CL 583916.
 
 ## How to add/create mods
 
@@ -166,7 +165,6 @@ Shk2Modman/
 ├── build.bat              # Builds the program with the Windows csc.exe
 ├── mods/                  # One .json file per official mod
 │   ├── cutscene-sem-barras.json
-│   ├── remote-play-teclado-ou-controle.json
 │   ├── teclado-controle.json
 │   ├── teclado-controles-remote-play.json
 │   └── ultrawide.json
